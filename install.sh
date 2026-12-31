@@ -9,7 +9,9 @@ sudo pacman -S --needed --noconfirm \
     git base-devel fastfetch starship btop cava rofi greetd noctalia-greeter \
     inter-font ttf-iosevka-nerd zsh-autosuggestions zsh-syntax-highlighting \
     adw-gtk-theme niri noctalia xdg-desktop-portal-gnome xdg-desktop-portal-gtk \
-    xwayland-satellite
+    xwayland-satellite polkit wl-mirror noto-fonts noto-fonts-cjk noto-fonts-emoji \
+    gnome-text-editor resources gnome-keyring pipewire pipewire-pulse pipewire-alsa \
+    networkmanager bluez bluez-utils wireplumber
 
 # Проверяем наличие AUR-хелпера; если нет — ставим paru-bin
 AUR_HELPER=$(command -v paru || command -v yay || true)
