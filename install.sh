@@ -31,7 +31,7 @@ $AUR_HELPER -S --needed --noconfirm \
 
 echo "✦ Установка шрифтов, отсутствующих в AUR (Unbounded, Wix Madefor Display)..."
 TMP_FONTS=$(mktemp -d)
-git clone --depth 1 --filter=blob:none --sparse https://github.com "$TMP_FONTS"
+git clone --depth 1 --filter=blob:none --sparse https://github.com/google/fonts "$TMP_FONTS"
 (
     cd "$TMP_FONTS"
     git sparse-checkout set ofl/unbounded ofl/wixmadefordisplay
