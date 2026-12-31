@@ -8,7 +8,7 @@ echo "✦ Установка пакетов из официальных репо
 sudo pacman -S --needed --noconfirm \
     git base-devel fastfetch starship btop cava rofi greetd noctalia-greeter \
     inter-font ttf-iosevka-nerd zsh-autosuggestions zsh-syntax-highlighting \
-    adw-gtk-theme
+    adw-gtk-theme niri noctalia xdg-desktop-portal-gnome xdg-desktop-portal-gtk
 
 # Проверяем наличие AUR-хелпера; если нет — ставим paru-bin
 AUR_HELPER=$(command -v paru || command -v yay || true)
