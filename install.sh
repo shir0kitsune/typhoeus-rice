@@ -40,9 +40,6 @@ sudo chmod 644 /usr/share/fonts/Unbounded/*.ttf
 rm -rf "$TMP_FONT"
 sudo fc-cache -fv >/dev/null
 
-sudo chmod 644 "$SYS_FONT_DIR"/*.ttf
-sudo fc-cache -fv >/dev/null
-
 echo "✦ Резервное копирование существующих конфигов в $BACKUP_DIR..."
 mkdir -p "$BACKUP_DIR"
 
