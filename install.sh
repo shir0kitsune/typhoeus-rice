@@ -29,19 +29,21 @@ $AUR_HELPER -S --needed --noconfirm \
     ttf-wix-madefor-display qt6ct-kde \
     catppuccin-cursors-mocha alacritty-sixel-git darkly-bin
 
-echo "✦ Установка шрифта Unbounded в /usr/share/fonts/Unbounded..."
-TMP_FONT=$(mktemp -d)
-git clone --depth 1 https://github.com/w3f/unbounded.git "$TMP_FONT/unbounded"
+echo "✦ Установка шрифтов, отсутствующих в AUR (Unbounded, Wix Madefor Display)..."
+TMP_FONTS=$(mktemp -d)
+git clone --depth 1 --filter=blob:none --sparse https://github.com "$TMP_FONTS"
+(
+    cd "$TMP_FONTS"
+    git sparse-checkout set ofl/unbounded ofl/wixmadefordisplay
+)
 
-sudo mkdir -p /usr/share/fonts/Unbounded
-sudo cp -f "$TMP_FONT/unbounded/TTF/"*.ttf /usr/share/fonts/Unbounded/
-sudo chmod 644 /usr/share/fonts/Unbounded/*.ttf
+sudo mkdir -p /usr/share/fonts/Unbounded /usr/share/fonts/WixMadeforDisplay
+sudo cp -f "$TMP_FONTS/ofl/unbounded/"*.ttf /usr/share/fonts/Unbounded/
+sudo cp -f "$TMP_FONTS/ofl/wixmadefordisplay/"*.ttf /usr/share/fonts/WixMadeforDisplay/
+sudo chmod 644 /usr/share/fonts/Unbounded/*.ttf /usr/share/fonts/WixMadeforDisplay/*.ttf
 
-rm -rf "$TMP_FONT"
+rm -rf "$TMP_FONTS"
 sudo fc-cache -fv >/dev/null
-
-echo "✦ Резервное копирование существующих конфигов в $BACKUP_DIR..."
-mkdir -p "$BACKUP_DIR"
 
 copy_pkg() {
     local pkg="$1"
