@@ -26,8 +26,22 @@ fi
 
 echo "✦ Установка пакетов из AUR ($AUR_HELPER)..."
 $AUR_HELPER -S --needed --noconfirm \
-    ttf-wix-madefor-display ttf-unbounded qt6ct-kde \
+    ttf-wix-madefor-display qt6ct-kde \
     catppuccin-cursors-mocha alacritty-sixel-git darkly-bin
+
+echo "✦ Установка шрифта Unbounded в /usr/share/fonts/Unbounded..."
+TMP_FONT=$(mktemp -d)
+git clone --depth 1 https://github.com/w3f/unbounded.git "$TMP_FONT/unbounded"
+
+sudo mkdir -p /usr/share/fonts/Unbounded
+sudo cp -f "$TMP_FONT/unbounded/TTF/"*.ttf /usr/share/fonts/Unbounded/
+sudo chmod 644 /usr/share/fonts/Unbounded/*.ttf
+
+rm -rf "$TMP_FONT"
+sudo fc-cache -fv >/dev/null
+
+sudo chmod 644 "$SYS_FONT_DIR"/*.ttf
+sudo fc-cache -fv >/dev/null
 
 echo "✦ Резервное копирование существующих конфигов в $BACKUP_DIR..."
 mkdir -p "$BACKUP_DIR"
