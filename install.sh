@@ -6,7 +6,7 @@ BACKUP_DIR="$HOME/.dotfiles_backup_$(date +%Y%m%d_%H%M%S)"
 
 echo "✦ Установка пакетов из официальных репозиториев Arch Linux..."
 sudo pacman -S --needed --noconfirm \
-    git base-devel fastfetch starship btop cava rofi \
+    git base-devel fastfetch starship btop cava rofi greetd noctalia-greeter \
     inter-font ttf-iosevka-nerd zsh-autosuggestions zsh-syntax-highlighting \
     adw-gtk-theme
 
