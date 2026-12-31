@@ -1,0 +1,262 @@
+[audio]
+sound_theme = "talos"
+
+[backdrop]
+enabled = true
+
+[bar.default]
+background_opacity = 0.8799999803304672
+capsule_opacity = 0.8899999801069498
+concave_edge_corners = false
+contact_shadow = true
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "keyboard_layout",
+    "brightness",
+    "battery",
+    "control-center",
+    "session"
+]
+font_family = "Wix Madefor Display"
+font_weight = 600
+margin_ends = 0
+radius = 0
+thickness = 32
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[brightness]
+enable_ddcutil = true
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 10
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = false
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 600.0
+
+[location]
+address = "Donetsk"
+latitude = 48.0159
+longitude = 37.8028
+
+[lockscreen]
+blur_intensity = 0.14999999664723873
+lock_before_suspend = false
+tint_intensity = 0.24999999441206455
+transition = [ "fade" ]
+transition_duration = 100
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000003"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 768.0
+    cy = 718.4000244140625
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 4.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 2.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 112.0
+    box_width = 256.0
+    cx = 1088.0
+    cy = 376.0
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        background_color = "on_surface"
+        background_opacity = 0.55
+        clock_style = "digital"
+        color = "#FFFFFF"
+        font_family = "Unbounded Light"
+        format = "{:%H:%M}"
+        shadow = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 32.0
+    box_width = 352.0
+    cx = 1088.0
+    cy = 464.0
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        color = "on_primary_container"
+        font_family = "Wix Madefor Display"
+        format = "{:%A ✦ %d %B %Y}"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 272.0
+    box_width = 288.0
+    cx = 1264.0
+    cy = 696.0
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background = false
+        font_family = "Wix Madefor Display"
+        show_forecast = true
+
+[osd]
+background_opacity = 0.8799999803304672
+
+    [osd.kinds]
+    keyboard_layout = false
+    media = false
+
+[plugins]
+enabled = [ "raycursive/niri-displays", "liamwh/emoji-picker", "vn1k/cursor", "noctalia/kaomoji", "noctalia/translator" ]
+
+[shell]
+avatar_path = "~/.config/fastfetch/typhoeus_circle.png"
+font_family = "Inter Display"
+polkit_agent = true
+screen_time_enabled = true
+umbriel_audio_provider_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.panel]
+    session_placement = "floating"
+    session_position = "center"
+    transparency_mode = "soft"
+
+    [shell.session]
+    grid = true
+
+    [shell.shadow]
+    alpha = 0.19999999552965164
+    direction = "center"
+
+    [shell.window_switcher]
+    style = "icons"
+
+[theme]
+custom_palette = "typhoeus"
+source = "custom"
+
+    [theme.templates]
+    builtin_ids = [ "alacritty", "gtk3", "gtk4", "kcolorscheme", "niri", "qt" ]
+    community_ids = [ "chromium-based", "qbittorrent", "thunderbird", "papirus-icons" ]
+
+[wallpaper.default]
+path = "~/.local/share/wallpapers/typhoeus.jpg"
+
+[weather]
+effects = false
+
+[widget.audio_visualizer]
+centered = false
+mirrored = false
+
+[widget.brightness]
+show_label = false
+
+[widget.clock]
+format = "{:%A, %d %b} ✦ {:%H:%M}"
+tooltip_format = "{: %A, %d %B %Y}"
+
+[widget.keyboard_layout]
+show_glyph = false
+
+[widget.media]
+artist_first = true
+hide_album_art = true
+hide_when_idle = true
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+vpn_status = "both"
+
+[widget.taskbar]
+colorize_icons = true
+inactive_opacity = 0.8
+only_active_workspace = true
+prefer_symbolic_icons = true
+
+[widget.volume]
+show_label = false
+
+[widget.workspaces]
+separator = "✧"
+show_icons = false
+style = "minimal"

@@ -1,0 +1,148 @@
+/* Apps: blur them all without xray so it looks more realistic. */
+window-rule {
+  background-effect {
+    blur true
+    xray false
+  }
+}
+
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}
+
+/*
+  Noctalia
+  Disable xray on all our surfaces so it looks more realistic.
+  Noctalia publishes blur regions automatically when ext-background-effects is available.
+*/
+layer-rule {
+  match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+  background-effect {
+    xray false
+    // blur false
+  }
+}
+
+overview {
+  // Choose your favorite color.
+  backdrop-color "#1c1c1c"
+}
+
+/* Enable blur on noctalia's window switcher and disable xray. */
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+/* You can also fine-tune the blur effect globally. */
+blur {
+  passes 2        // more passes = stronger blur (default: 3)
+  offset 3.0      // sample distance per pass (default: 3.0)
+  noise 0.02      // grain overlay (default: 0.02)
+  saturation 1.0  // color saturation boost (default: 1.5)
+}
+
+window-rule {
+    match app-id=r#"^Alacritty$"#
+    opacity 0.88
+    draw-border-with-background false
+}
+
+// Глобальные правила для всех окон (скругление углов и обрезка по контуру)
+window-rule {
+    geometry-corner-radius 4
+    clip-to-geometry true
+}
+
+// Плавающие окна для системных утилит, настроек и менеджеров
+window-rule {
+    match app-id=r#"^(pavucontrol|org\.pulseaudio\.pavucontrol|nm-connection-editor|blueman-manager)$"#
+    match app-id=r#"^(org\.gnome\.Calculator|galculator|qalculate-gtk)$"#
+    match app-id=r#"^(nwg-look|qt5ct|qt6ct|kvantummanager)$"#
+    open-floating true
+}
+
+// Плавающие диалоговые окна (выбор файлов, подтверждения, прогресс)
+window-rule {
+    match title=r#"^(Открыть|Сохранить|Выбор файла|Open|Save|Select|Confirm|Подтверждение|Переименование).*$"#
+    match app-id=r#"^xdg-desktop-portal-gtk$"#
+    open-floating true
+}
+
+window-rule {
+    // Регулярное выражение (?i) сработает для любого регистра (AmneziaVPN / amneziavpn)
+    match app-id=r#"(?i)^amneziavpn$"#
+    open-floating true
+}
+
+window-rule {
+    // Регулярное выражение (?i) сработает для любого регистра (AmneziaVPN / amneziavpn)
+    match app-id=r#"(?i)^org.localsend.localsend_app$"#
+    open-floating true
+}
+
+// Картинка в картинке (PiP) в браузерах
+window-rule {
+    match app-id=r#"^(firefox|chromium|google-chrome)$"# title=r#"^(Picture-in-Picture|Картинка в картинке)$"#
+    open-floating true
+}
+
+// Исключение для скриншотов (защита приватных окон при необходимости)
+// window-rule {
+//     match app-id=r#"^(org\.keepassxc\.KeePassXC|Bitwarden)$"#
+//     block-out-from "screen-capture"
+// }
+
+// Подавление двойных рамок и системных заголовков для Qt / XWayland (VirtualBox, AmneziaVPN)
+window-rule {
+    match app-id=r#"^(VirtualBox|VirtualBox Manager|VirtualBox Machine|AmneziaVPN)$"#
+    draw-border-with-background false
+}
+
+layer-rule {
+    match namespace="^rofi$"
+    background-effect {
+        blur false
+        xray false
+    }
+    shadow {
+        on
+        softness 20
+        spread 3
+        offset x=0 y=6
+        color "#090a0ecc"
+    }
+}
+
+
+
+// Nautilus: плавающие окна для свойств и прогресса операций
+window-rule {
+    match app-id=r#"^org\.gnome\.Nautilus$"# title=r#"^(Свойства|Properties|Операции с файлами|File Operations).*$"#
+    open-floating true
+}
+
+window-rule {
+    match app-id="org.telegram.desktop" title="^(Картинка в картинке|Picture-in-Picture)"
+    open-floating true
+}
+
+window-rule {
+    // Применяем матовый блюр к файловым менеджерам и системным окнам
+    match app-id=r#"^(org\.kde\.dolphin|thunar|nautilus|org\.gnome\.Nautilus|qt6ct|qt5ct|nwg-look)$"#
+    draw-border-with-background false
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+window-rule {
+    exclude app-id=r#"^(google-chrome|chromium|firefox|mpv|vlc)$"#
+    opacity 0.95
+    draw-border-with-background false
+}

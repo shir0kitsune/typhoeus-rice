@@ -1,0 +1,97 @@
+* {
+    bg-main:        #131313F2;
+    bg-alt:         #1c1c1cFF;
+    bg-selected:    #262626FF;
+    border-color:   #3a3a3aFF;
+    accent:         #f5c242FF;
+    fg-main:        #e4e4e4FF;
+    fg-dim:         #787878FF;
+
+    background-color: transparent;
+    text-color:       @fg-main;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    width:            560px;
+    background-color: @bg-main;
+    border:           1px solid;
+    border-color:     @border-color;
+    border-radius:    0px;
+    padding:          12px;
+}
+
+mainbox {
+    spacing:          10px;
+    children:         [ inputbar, listview, mode-switcher ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border:           1px solid;
+    border-color:     @border-color;
+    padding:          8px 12px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:       @accent;
+    font:             "Iosevka Bold 11";
+}
+
+entry {
+    placeholder:       "INPUT COMMAND...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:            8;
+    columns:          1;
+    fixed-height:     true;
+    scrollbar:        false;
+    spacing:          4px;
+}
+
+element {
+    padding:          7px 10px;
+    spacing:          10px;
+    border:           1px solid;
+    border-color:     transparent;
+}
+
+element selected.normal {
+    background-color: @bg-selected;
+    border-color:     @accent;
+    text-color:       #ffffff;
+}
+
+element-icon {
+    size:             20px;
+}
+
+element-text {
+    vertical-align:   0.5;
+    text-color:       inherit;
+}
+
+mode-switcher {
+    spacing:          6px;
+}
+
+button {
+    padding:          5px 8px;
+    background-color: @bg-alt;
+    border:           1px solid;
+    border-color:     @border-color;
+    text-color:       @fg-dim;
+    font:             "Iosevka Bold 10";
+}
+
+button selected {
+    background-color: @bg-selected;
+    border-color:     @accent;
+    text-color:       @accent;
+}

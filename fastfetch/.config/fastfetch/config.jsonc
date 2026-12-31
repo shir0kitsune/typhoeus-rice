@@ -1,0 +1,105 @@
+{
+    "$schema": "https://github.com",
+    "logo": {
+        "type": "sixel",
+        "source": "~/.config/fastfetch/typhoeus_circle.png",
+        "width": 32,
+        "padding": {
+            "top": 2,
+            "left": 1,
+            "right": 3
+        }
+    },
+    "display": {
+        "separator": " ◈  ",
+        "color": {
+            "keys": "#a38be0",
+            "title": "#e1e4ee",
+            "separator": "#5ec7c7"
+        },
+        "key": {
+            "width": 0
+        }
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;94;199;199m╭─ ✦  SYSTEM ENVIRONMENT ──────────────────────────────╮\u001b[0m"
+        },
+        {
+            "type": "title",
+            "key": "   USER   ",
+            "format": "{user-name}@{host-name}"
+        },
+        {
+            "type": "os",
+            "key": "   OS     ",
+            "format": "{name} ({arch})"
+        },
+        {
+            "type": "kernel",
+            "key": "   KERNEL ",
+            "format": "{release}"
+        },
+        {
+            "type": "wm",
+            "key": "   WM     ",
+            "format": "{pretty-name} {version} ({protocol-name})"
+        },
+        {
+            "type": "command",
+            "key": "   UI     ",
+            "text": "noctalia --version 2>/dev/null | grep -oE \"[0-9]+\\.[0-9]+(\\.[0-9]+)?\" | head -n1 || pacman -Q noctalia-shell noctalia 2>/dev/null | awk \"{print \\$2}\" | head -n1",
+            "format": "Noctalia v{result}"
+        },
+        {
+            "type": "shell",
+            "key": "   SHELL  ",
+            "format": "{pretty-name} {version}"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;163;139;224m├─ ✦  HARDWARE TELEMETRY ──────────────────────────────┤\u001b[0m"
+        },
+        {
+            "type": "cpu",
+            "key": "  ✧ CPU    ",
+            "format": "{name} @ {freq-max}"
+        },
+        {
+            "type": "gpu",
+            "key": "  ✧ GPU    ",
+            "format": "{vendor} {name} ({type})"
+        },
+        {
+            "type": "memory",
+            "key": "  ✧ RAM    ",
+            "format": "{used} / {total} ({percentage})"
+        },
+        {
+            "type": "disk",
+            "key": "  ✧ DISK   ",
+            "folders": "/",
+            "format": "{size-used} / {size-total} ({size-percentage})"
+        },
+        {
+            "type": "battery",
+            "condition": { "system": "laptop" },
+            "key": "  ✧ POWER  ",
+            "format": "{capacity} [{status}]"
+        },
+        {
+            "type": "uptime",
+            "key": "  ✧ UPTIME "
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;94;199;199m╰──────────────────────────────────────────────────────╯\u001b[0m"
+        },
+        {
+            "type": "custom",
+            "format": ""
+        }
+    ]
+}
+

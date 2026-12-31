@@ -1,0 +1,52 @@
+/* 1. Базовая тема и автогенерируемая палитра Noctalia */
+@import url('libadwaita.css');
+@import url('libadwaita-tweaks.css');
+@import url("noctalia.css");
+
+/* 2. Лёгкая полупрозрачность (88-90%) для фона окон, шапки и сайдбара */
+@define-color window_bg_color alpha(#11131a, 0.88);
+@define-color view_bg_color alpha(#11131a, 0.88);
+@define-color headerbar_bg_color alpha(#11131a, 0.90);
+@define-color headerbar_backdrop_color alpha(#11131a, 0.90);
+@define-color sidebar_bg_color alpha(#191c26, 0.88);
+@define-color sidebar_backdrop_color alpha(#191c26, 0.88);
+
+:root {
+    --window-bg-color: color-mix(in srgb, #11131a 88%, transparent);
+    --view-bg-color: color-mix(in srgb, #11131a 88%, transparent);
+    --headerbar-bg-color: color-mix(in srgb, #11131a 90%, transparent);
+    --headerbar-backdrop-color: color-mix(in srgb, #11131a 90%, transparent);
+    --sidebar-bg-color: color-mix(in srgb, #191c26 88%, transparent);
+    --sidebar-backdrop-color: color-mix(in srgb, #191c26 88%, transparent);
+}
+
+/* 3. Убираем внешнюю прямоугольную рамку и тень с прозрачного контейнера поповеров и окон подсказок */
+popover,
+popover.background,
+window.popup,
+window.tooltip {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* 4. Контекстные меню делаем полностью плотными (#191c26) с аккуратной рамкой, чтобы не просвечивал текст */
+popover > contents,
+popover.menu > contents {
+    background-color: #191c26 !important;
+    background-image: none !important;
+    border: 1px solid #323747;
+    border-radius: 10px;
+}
+
+/* 5. Всплывающие подсказки (тултипы в GTK4) делаем плотными (#191c26) с аккуратной рамкой */
+tooltip,
+tooltip.background {
+    background-color: #191c26 !important;
+    background-image: none !important;
+    color: #e1e4ee !important;
+    border: 1px solid #323747;
+    border-radius: 6px;
+}
+

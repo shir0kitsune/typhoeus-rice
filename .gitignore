@@ -1,0 +1,7 @@
+.DS_Store
+*.bak
+*.swp
+*~
+__pycache__/
+noctalia/.config/noctalia/cache/
+noctalia/.local/state/noctalia/plugins/sources/

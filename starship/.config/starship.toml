@@ -1,0 +1,59 @@
+add_newline = false
+
+format = """
+[╭─](fg:#43495c)[\\[](#43495c)[✦  SAMI](bold fg:#a38be0)[ ◈  ](fg:#5ec7c7)$hostname[\\]](#43495c) $directory$git_branch$git_status$python$rust$nodejs$cmd_duration
+[╰─](fg:#43495c)$character"""
+
+[hostname]
+ssh_only = false
+format = "[$hostname](bold fg:#e1e4ee)"
+disabled = false
+
+[directory]
+style = "bold fg:#c4c9d8"
+format = "[\\[DIR: $path\\]]($style) "
+truncation_length = 3
+truncation_symbol = ".../"
+read_only = " [RO]"
+read_only_style = "fg:#cf6374"
+
+[git_branch]
+symbol = " "
+style = "fg:#7aa8e8"
+format = "[\\[$symbol$branch\\]]($style) "
+
+[git_status]
+style = "fg:#5ec7c7"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+conflicted = "!"
+ahead = "${count}"
+behind = "${count}"
+untracked = "?"
+modified = "~"
+staged = "+"
+
+[python]
+symbol = "PY:"
+style = "fg:#6cb89e"
+format = "[\\[$symbol$version\\]]($style) "
+
+[rust]
+symbol = "RS:"
+style = "fg:#cf6374"
+format = "[\\[$symbol$version\\]]($style) "
+
+[nodejs]
+symbol = "JS:"
+style = "fg:#6cb89e"
+format = "[\\[$symbol$version\\]]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "fg:#858ca0"
+format = "[\\[TIME: $duration\\]]($style)"
+
+[character]
+success_symbol = "[❯](bold fg:#5ec7c7)"
+error_symbol = "[❯](bold fg:#cf6374)"
+vimcmd_symbol = "[❮](bold fg:#a38be0)"
+

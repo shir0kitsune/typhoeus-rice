@@ -1,0 +1,66 @@
+* {
+    bg:          #11131af2;
+    bg-alt:      #191c26ff;
+    fg:          #e1e4eeff;
+    fg-muted:    #858ca0ff;
+    accent:      #a38be0ff;
+    accent-cyan: #5ec7c7ff;
+    border-col:  #5ec7c780;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            440px;
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @border-col;
+    border-radius:    8px;
+    padding:          12px;
+}
+
+mainbox {
+    spacing:  8px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    6px;
+    padding:          7px 11px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent-cyan;
+}
+
+entry {
+    placeholder:       "Alt+F2 · Выполнить команду...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines:        5;
+    columns:      1;
+    fixed-height: false;
+    spacing:      3px;
+}
+
+element {
+    padding:       5px 9px;
+    border-radius: 5px;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color:       #11131aff;
+}
+
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+}
+

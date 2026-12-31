@@ -1,0 +1,17 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "Iosevka 11";
+    terminal: "alacritty";
+    drun-display-format: "{name}";
+    display-drun: "CMD // APPS";
+    display-run: "SYS // EXEC";
+    display-window: "HUD // WIN";
+    location: 0;
+    disable-history: false;
+    hide-scrollbar: true;
+    sidebar-mode: true;
+}
+
+@theme "~/.config/rofi/typhoeus.rasi"
